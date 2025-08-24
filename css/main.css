@@ -1,0 +1,415 @@
+@import url('https://fonts.googleapis.com/css2?family=Gruppo&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Libre+Franklin:ital,wght@0,100..900;1,100..900&family=Open+Sans:ital,wght@0,300..800;1,300..800&family=Philosopher:ital,wght@0,400;0,700;1,400;1,700&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Ubuntu:ital,wght@0,300;0,400;0,500;0,700;1,300;1,400;1,500;1,700&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    text-decoration: none;
+    box-sizing: border-box;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+body {
+    font-family: 'Philosopher';
+    background: #050505;
+    color: #fff;
+}
+
+/* -----------------------HEADER---------------------- */
+.header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 80px;
+    background: rgba(20, 20, 20, 0.5);
+    backdrop-filter: blur(15px);
+    align-items: center;
+    display: flex;
+    justify-content: space-around;
+    z-index: 1000;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    scroll-behavior: smooth;
+}
+
+.header-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.header-list {
+    display: flex;
+    align-items: center;
+    gap: 50px;
+    list-style: none;
+}
+
+.header-link {
+    color: #fff;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.header-link:hover {
+    color: aqua;
+    text-decoration: underline 2px white;
+}
+
+.btn {
+    padding: 10px 20px;
+    color: #FFFFFF;
+    background: none;
+    border: 2px solid grey;
+    transition: 0.3s;
+}
+
+.btn:hover {
+    box-shadow: 0 0 8px rgb(78, 231, 255);
+    color: rgb(222, 205, 135);
+    border-radius: 6px;
+}
+
+.burger {
+    display: none;
+    font-size: 28px;
+    background: none;
+    border: none;
+    color: white;
+    cursor: pointer;
+}
+
+@media (max-width: 760px) {
+    .header-list {
+        position: absolute;
+        top: 70px;
+        right: 20px;
+        background: #111;
+        flex-direction: column;
+        gap: 20px;
+        padding: 20px;
+        border-radius: 10px;
+        display: none;
+    }
+
+    .header-list.active {
+        display: flex;
+    }
+
+    .burger {
+        display: block;
+    }
+}
+
+/* -----------------------HERO------------------------- */
+.hero {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 80px 20px;
+    text-align: center;
+}
+
+.hero-container {
+    max-width: 900px;
+}
+
+.hero-title {
+    font-family: "Philosopher", sans-serif;
+    font-weight: 500;
+    font-size: 64px;
+    line-height: 1.2;
+    letter-spacing: 0.2px;
+    color: #FFFFFF;
+    margin-bottom: 20px;
+}
+
+.hero-text {
+    font-family: "Philosopher";
+    font-weight: 400;
+    font-size: 20px;
+    line-height: 1.5;
+    letter-spacing: 0.2px;
+    color: #FFFFFF;
+    max-width: 580px;
+    margin: 0 auto;
+    margin-bottom: 20px;
+}
+
+.hero-btn {
+    font-family: "Philosopher", sans-serif;
+    font-weight: 500;
+    font-size: 17px;
+    line-height: 25px;
+    letter-spacing: 0.2px;
+    padding: 12px 28px;
+    border-radius: 8px;
+    border: 2px solid transparent;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    margin: 10px 8px 0 8px;
+}
+
+.hero-btn:first-of-type {
+    background: #00c6ff;
+    background: linear-gradient(90deg, #0072ff, #00c6ff);
+    color: #fff;
+    border: none;
+}
+
+.hero-btn:first-of-type:hover {
+    box-shadow: 0 5px 15px rgba(0, 198, 255, 0.4);
+    transform: translateY(-2px);
+}
+
+.hero-btn:last-of-type {
+    background: transparent;
+    color: #fff;
+    border: 2px solid #fff;
+}
+
+.hero-btn:last-of-type:hover {
+    background: #fff;
+    color: #000;
+    transform: translateY(-2px);
+}
+
+@media (max-width: 600px) {
+    .hero-btn {
+        display: block;
+        width: 100%;
+        max-width: 300px;
+        margin: 10px auto;
+        font-size: 16px;
+    }
+}
+
+@media (max-width: 990px) {
+    .hero-title {
+        font-size: 48px;
+    }
+
+    .hero-text {
+        font-size: 18px;
+    }
+}
+
+@media (max-width: 600px) {
+    .hero-title {
+        font-size: 32px;
+        line-height: 1.3;
+    }
+
+    .hero-text {
+        font-size: 16px;
+        width: 100%;
+    }
+}
+
+/* --------------------------------SOCIAL--------------------------------- */
+.social {
+    background-image: url("../images/back.png");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    width: 100%;
+    height: 840px;
+}
+
+@media (max-width: 990px) {
+    .social {
+        min-height: 500px;
+        height: auto;
+        padding: 40px 20px;
+    }
+}
+
+@media (max-width: 600px) {
+    .social {
+        min-height: 400px;
+        padding: 20px 15px;
+    }
+}
+
+/* --------------------------------------MAIN----------------------------- */
+.main {
+    margin-top: 70px;
+}
+
+.main-box {
+    display: flex;
+    align-items: center;
+    gap: 100px;
+}
+
+.main-title {
+    font-family: sans-serif;
+    font-weight: 400;
+    font-size: 52px;
+    line-height: 62px;
+    letter-spacing: 0.2px;
+    text-align: center;
+}
+
+.main-text {
+    font-family: sans-serif;
+    font-weight: 400;
+    font-size: 20px;
+    line-height: 30px;
+    letter-spacing: 0.2px;
+    margin-left: 280px;
+    width: 580px;
+    margin-bottom: 50px;
+}
+
+.main-img {
+    width: 650px;
+    height: 650px;
+}
+
+.main-title-name {
+    width: 173px;
+    height: 80px;
+    gap: 10px;
+    opacity: 1;
+}
+
+.main-text-name {
+    width: 269px;
+    height: 116px;
+    gap: 10px;
+    opacity: 1;
+
+}
+@media(max-width: 990px) {
+    .main {
+        min-height: 500px;
+        height: auto;
+        padding: 40px 20px;
+    }
+}
+
+/* ---------------------------SECTION---------------------- */
+.section-list {
+    display: flex;
+    justify-content: space-evenly;
+}
+
+.section-item {
+    width: 476px;
+    height: 624.5232543945312px;
+    gap: 57px;
+    opacity: 1;
+    padding-top: 40px;
+    padding-bottom: 40px;
+    border-radius: 10px;
+    border-width: 1px;
+    background: #fff;
+}
+
+.section-title {
+    font-family: sans-serif;
+    font-weight: 400;
+    font-size: 52px;
+    line-height: 62px;
+    letter-spacing: 0.2px;
+    text-align: center;
+    margin-top: 60px;
+    margin-bottom: 15px;
+}
+
+.section-text {
+    font-family: sans-serif;
+    font-weight: 400;
+    font-size: 20px;
+    line-height: 30px;
+    letter-spacing: 0.2px;
+    text-align: center;
+    width: 571px;
+    margin-bottom: 25px;
+    margin-left: 300px;
+}
+
+.section-text-name {
+    font-family: sans-serif;
+    font-weight: 400;
+    font-size: 16px;
+    line-height: 24px;
+    letter-spacing: 0.2px;
+    text-align: center;
+    color: #111;
+    width: 268px;
+    margin-bottom: 45px;
+    margin-left: 100px;
+}
+
+.section-title-name {
+    font-family: sans-serif;
+    font-weight: 500;
+    font-size: 20px;
+    line-height: 30px;
+    letter-spacing: 0.1px;
+    text-align: center;
+    color: #111;
+    margin-bottom: 22px;
+}
+
+.section-link {
+    width: 157;
+    height: 52;
+    opacity: 1;
+    padding-top: 20px;
+    padding-right: 36px;
+    padding-bottom: 20px;
+    padding-left: 36px;
+    background: #4452FE;
+    color: #FFFFFF;
+    margin-left: 150px;
+    margin-bottom: 50px;
+    border-radius: 10px;
+}
+
+.section-link:hover {
+    background: linear-gradient(90deg, #0072ff, #00c6ff);
+    color: antiquewhite;
+    border: none;
+    transform: translateY(-4px);
+    box-shadow: 0 5px 15px rgba(0, 198, 255, 0.6);
+}
+
+.section-img1 {
+    margin-top: 100px;
+}
+
+.section-img2 {
+    margin-top: 30px;
+}
+
+/* ---------------------NAV------------------------ */
+.nav-title {
+    font-family: "Philosopher";
+    font-weight: 400;
+    font-size: 52px;
+    line-height: 62px;
+    letter-spacing: 0.2px;
+    text-align: center;
+    margin-top: 80px;
+}
+
+.nav-text {
+    font-family: "Philosopher";
+    font-weight: 400;
+    font-size: 20px;
+    line-height: 30px;
+    letter-spacing: 0.2px;
+    text-align: center;
+    width: 571px;
+    height: 60px;
+    margin-left: 300px;
+}
